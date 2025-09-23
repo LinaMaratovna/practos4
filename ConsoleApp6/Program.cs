@@ -1,31 +1,41 @@
-﻿using System;
+using System;
 
 class Program
 {
     static void Main()
     {
-        Console.Write("Введите k (натуральное число < 30): ");
+        Console.Write("Введите число (k < 30): ");
         int k = int.Parse(Console.ReadLine());
 
-        string form;
-
-        if (k % 100 >= 11 && k % 100 <= 14)
+        if (k < 1 || k >= 30)
         {
-            form = "грибов";
-        }
-        else if (k % 10 == 1)
-        {
-            form = "гриб";
-        }
-        else if (k % 10 >= 2 && k % 10 <= 4)
-        {
-            form = "гриба";
-        }
-        else
-        {
-            form = "грибов";
+            Console.WriteLine("Число должно быть от 1 до 29.");
+            return;
         }
 
-        Console.WriteLine("Мы нашли " + k + " " + form + " в лесу");
+        string word;
+
+        switch (k)
+        {
+            case 1:
+            case 21:
+                word = "гриб";
+                break;
+
+            case 2:
+            case 3:
+            case 4:
+            case 22:
+            case 23:
+            case 24:
+                word = "гриба";
+                break;
+
+            default:
+                word = "грибов";
+                break;
+        }
+
+        Console.WriteLine($"Мы нашли {k} {word} в лесу.");
     }
 }
